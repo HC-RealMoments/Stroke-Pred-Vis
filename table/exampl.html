@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.2/dist/echarts.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.2/map/js/china.js"></script>
+    <style>
+        body {
+            font-family: 'Source Han Sans', sans-serif;
+            background-color: #0A192F;
+            color: #FFFFFF;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* 顶部导航栏 */
+        .top-navbar {
+            height: 60px;
+            background-color: #1A237E;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        /* 核心指标卡 */
+        .core-card {
+            background-color: rgba(26, 35, 126, 0.7);
+            height: 120px;
+            width: calc(100% / 3);
+            border-radius: 8px;
+            box-shadow: 0 0 10px #FFFFFF;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 0 10px;
+        }
+
+        .core-card .value {
+            font-family: 'DIN Condensed Bold', sans-serif;
+            font-size: 48px;
+        }
+
+        .core-card .desc {
+            font-size: 16px;
+            color: #D9E1F2;
+        }
+
+        /* 趋势分析区和资源对比区图表 */
+        .chart-container {
+            height: 300px;
+            margin: 20px 0;
+        }
+
+        /* 动态跑马灯 */
+        .marquee {
+            background-color: #000000;
+            color: #FFFFFF;
+            height: 30px;
+            line-height: 30px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .marquee span {
+            position: absolute;
+            white-space: nowrap;
+            animation: marquee 15s linear infinite;
+        }
+
+        @keyframes marquee {
+            0% {
+                left: 100%;
+            }
+            100% {
+                left: -100%;
+            }
+        }
+    </style>
+    <title>医疗数据大屏</title>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <div class="top-navbar">
+        <h1 class="text-xl font-bold">医疗数据大屏</h1>
+    </div>
+
+    <!-- 核心指标卡 -->
+    <div class="flex justify-center mt-4">
+        <div class="core-card">
+            <div class="value">8.7亿人次 <span class="text-green-500">↑8%</span></div>
+            <div class="desc">全国总诊疗量 2024年Q1</div>
+        </div>
+        <div class="core-card">
+            <div class="value">3.21人 <span class="text-green-500">△+0.05</span></div>
+            <div class="desc">每千人口医生</div>
+        </div>
+        <div class="core-card">
+            <div class="value">糖尿病↑12% 高血压↑9%</div>
+            <div class="desc">慢性病增长率</div>
+        </div>
+    </div>
+
+    <!-- 主视觉区 -->
+    <div class="flex justify-center mt-8">
+        <!-- 左侧资源对比区 -->
+        <div class="w-1/4 p-4">
+            <div class="chart-container" id="urban-rural-chart"></div>
+            <div class="chart-container" id="age-disease-chart"></div>
+        </div>
+
+        <!-- 中国地图 -->
+        <div class="w-1/2 p-4">
+            <div id="china-map" style="height: 600px;"></div>
+            <div class="marquee">
+                <span>📊 山东青岛新增流感病例 320 例（较昨日 + 15%） 🚑 北京协和医院今日支援河北 ICU 床位 50 张 🔄 2025-04-17 10:00 全国床位数据已同步</span>
+            </div>
+        </div>
+
+        <!-- 右侧趋势分析区 -->
+        <div class="w-1/4 p-4">
+            <div class="chart-container" id="disease-trend-chart"></div>
+            <div class="chart-container" id="resource-timeline-chart"></div>
+        </div>
+    </div>
+
+    <script>
+        // 中国地图
+        var mapChart = echarts.init(document.getElementById('china-map'));
+        var mapOption = {
+            geo: {
+                map: 'china',
+                itemStyle: {
+                    areaColor: '#112540',
+                    borderColor: 'rgba(255, 255, 255, 0.3)'
+                },
+                emphasis: {
+                    itemStyle: {
+                        areaColor: '#1890FF'
+                    }
+                }
+            },
+            series: [
+                {
+                    type: 'heatmap',
+                    coordinateSystem: 'geo',
+                    data: [
+                        ['广东', 230],
+                        ['北京', 150],
+                        ['上海', 180]
+                    ],
+                    label: {
+                        show: true
+                    },
+                    itemStyle: {
+                        normal: {
+                            color: function (value) {
+                                if (value[2] > 500) {
+                                    return '#FF4D4F';
+                                } else if (value[2] > 200) {
+                                    return '#1890FF';
+                                } else {
+                                    return '#ADD8E6';
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    type: 'effectScatter',
+                    coordinateSystem: 'geo',
+                    data: [
+                        {
+                            name: '北京',
+                            value: echarts.util.get(echarts.dataTool.geoCoordMap, '北京').concat([10]),
+                            symbol: 'pin',
+                            symbolSize: 20,
+                            itemStyle: {
+                                color: '#FF4D4F'
+                            }
+                        }
+                    ]
+                }
+            ]
+        };
+        mapChart.setOption(mapOption);
+
+        // 城乡资源对比
+        var urbanRuralChart = echarts.init(document.getElementById('urban-rural-chart'));
+        var urbanRuralOption = {
+            xAxis: {
+                type: 'category',
+                data: ['资源1', '资源2']
+            },
+            yAxis: [
+                {
+                    type: 'value',
+                    name: '城市资源'
+                },
+                {
+                    type: 'value',
+                    name: '农村资源'
+                }
+            ],
+            series: [
+                {
+                    name: '城市资源',
+                    type: 'bar',
+                    yAxisIndex: 0,
+                    data: [100, 200]
+                },
+                {
+                    name: '农村资源',
+                    type: 'bar',
+                    yAxisIndex: 1,
+                    data: [50, 100]
+                }
+            ]
+        };
+        urbanRuralChart.setOption(urbanRuralOption);
+
+        // 人群疾病负担
+        var ageDiseaseChart = echarts.init(document.getElementById('age-disease-chart'));
+        var ageDiseaseOption = {
+            xAxis: {
+                type: 'category',
+                data: ['0-14', '15-64', '65+']
+            },
+            yAxis: {
+                type: 'value'
+            },
+            series: [
+                {
+                    name: '高血压',
+                    type: 'bar',
+                    stack: 'total',
+                    data: [10, 20, 30]
+                },
+                {
+                    name: '糖尿病',
+                    type: 'bar',
+                    stack: 'total',
+                    data: [5, 15, 25]
+                },
+                {
+                    name: '冠心病',
+                    type: 'bar',
+                    stack: 'total',
+                    data: [3, 10, 20]
+                }
+            ]
+        };
+        ageDiseaseChart.setOption(ageDiseaseOption);
+
+        // 疾病谱年度变化
+        var diseaseTrendChart = echarts.init(document.getElementById('disease-trend-chart'));
+        var diseaseTrendOption = {
+            xAxis: {
+                type: 'category',
+                data: ['疾病1', '疾病2', '疾病3', '疾病4', '疾病5']
+            },
+            yAxis: {
+                type: 'value'
+            },
+            series: [
+                {
+                    name: '2020年',
+                    type: 'bar',
+                    data: [10, 20, 30, 40, 50]
+                },
+                {
+                    name: '2021年',
+                    type: 'bar',
+                    data: [15, 25, 35, 45, 55]
+                },
+                {
+                    name: '2022年',
+                    type: 'bar',
+                    data: [20, 30, 40, 50, 60]
+                },
+                {
+                    name: '2023年',
+                    type: 'bar',
+                    data: [25, 35, 45, 55, 65]
+                },
+                {
+                    name: '2024年',
+                    type: 'bar',
+                    data: [30, 40, 50, 60, 70]
+                }
+            ]
+        };
+        diseaseTrendChart.setOption(diseaseTrendOption);
+
+        // 资源密度时间线
+        var resourceTimelineChart = echarts.init(document.getElementById('resource-timeline-chart'));
+        var resourceTimelineOption = {
+            xAxis: {
+                type: 'category',
+                data: ['2020', '2021', '2022', '2023', '2024']
+            },
+            yAxis: {
+                type: 'value'
+            },
+            series: [
+                {
+                    name: '医生',
+                    type: 'line',
+                    areaStyle: {},
+                    data: [10, 20, 30, 40, 50]
+                },
+                {
+                    name: '护士',
+                    type: 'line',
+                    areaStyle: {},
+                    data: [15, 25, 35, 45, 55]
+                },
+                {
+                    name: '床位',
+                    type: 'line',
+                    areaStyle: {},
+                    data: [20, 30, 40, 50, 60]
+                }
+            ]
+        };
+        resourceTimelineChart.setOption(resourceTimelineOption);
+    </script>
+</body>
+</html>

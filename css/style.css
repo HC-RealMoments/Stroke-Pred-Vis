@@ -1,0 +1,251 @@
+   /*标题栏*/
+     .header-center {
+           position: absolute; /* 绝对定位 */
+           top: 8px;           /* 轻微上移 */
+           left: 25%;          /* 水平居中算法 */
+           width: 50%;         /* 50%宽度实现居中 */
+       }
+
+       .header-title {
+           text-align: center;
+           color: white;
+           font-size: 3.5rem;
+           text-shadow: 0 0 .3rem #00d8ff; /* 蓝色发光效果 */
+           line-height: 1.05rem; /* 垂直居中 */
+       }
+    .header-content{
+           text-align: center;
+           color: white;
+           font-size: 1.8rem;
+           line-height: 2.5rem; /* 垂直居中 */
+           position: absolute; /* 绝对定位 */
+           top: 0;           /* 轻微上移 */
+           left: 0;          /* 水平居中算法 */
+           width: 50%;         /* 50%宽度实现居中 */
+           margin: 0;
+           padding : 8px;
+       }
+       .header-content a {
+           color: white;
+           text-decoration: none;
+           margin: 0 15px;
+           font-size: 1.8rem;
+           transition: all 0.3s; /* 添加平滑过渡效果 */
+       }
+       .header-content a:hover {
+           color: #00d8ff;
+           text-shadow: 0 0 3px #00d8ff;
+       }
+       /* 新闻政策样式 */
+    .policy-news-container {
+        position: fixed;
+        bottom: 10px;
+        right: 5px;
+        width: 370px;
+        height: 420px;
+        overflow: hidden;
+        background: transparent;
+        border-radius: 5px;
+        z-index: 5;
+        color: white;
+        padding: 10px;
+        box-shadow: 0 0 10px rgba(0, 216, 255, 0.5);
+    }
+
+    .policy-news-title {
+        font-size: 16px;
+        font-weight: bold;
+        margin-bottom: 10px;
+        color: #00d8ff;
+        border-bottom: 1px solid #00d8ff;
+        padding-bottom: 5px;
+    }
+
+    .policy-news-content {
+        height: 420px;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .policy-news-item {
+        padding: 8px 0;
+        border-bottom: 1px dashed rgba(255, 255, 255, 0.2);
+        line-height: 1.5;
+        font-size: 14px;
+        color: white;
+    }
+    .policy-news-item a {
+        color: white;
+        text-decoration: none;
+        font-size: 13.5px;
+        transition: all 0.3s; /* 添加平滑过渡效果 */
+    .policy-news-item a:hover {
+        color: #00d8ff;
+        text-shadow: 0 0 3px #00d8ff;
+    }
+   /* 医院列表 */
+   .hospital-container {
+        position: fixed;
+        top: 40px;
+        right: 10px;
+        width: 450px;
+        height: 470px;
+        overflow: hidden;
+        background: transparent;
+        border-radius: 5px;
+        z-index: 5;
+        color: white;
+        padding: 10px;
+        box-shadow: 0 0 10px rgba(0, 216, 255, 0.5);
+    }
+
+    .hospital-title {
+        font-size: 16px;
+        font-weight: bold;
+        margin-bottom: 10px;
+        color: #00d8ff;
+        border-bottom: 1px solid #00d8ff;
+        padding-bottom: 5px;
+    }
+    .hospital-table {
+        border: 1px solid #4da6ff;
+        border-collapse: collapse;
+        width: 100%;
+        box-shadow: 0 0 8px rgba(77, 166, 255, 0.4);
+    }
+    .hospital-table th,
+    .hospital-table td {
+        padding: 12px;
+        border: 1px solid #4da6ff;
+        text-align: left;
+     }
+    .hospital-table th {
+        font-weight: normal;
+        border-bottom: 2px solid #4da6ff;
+    }
+    /*省份信息右下角*/
+    .visual-information {
+    position: fixed; /* 使用固定定位 */
+    width: 450px;   /* 固定宽度500px */
+    height: 250px;
+    right: 20px;    /* 距离右边20px */
+    bottom: 2px;   /* 距离底部20px */
+
+    border-radius: 8px; /* 添加圆角 */
+
+    padding: 10px;  /* 添加内边距 */
+    box-sizing: border-box; /* 确保padding不影响总尺寸 */
+}
+
+.visual_right-information {
+    width: 100%;    /* 占满父容器 */
+    height: 100%;
+}
+
+.visual_box-information {
+    height: 100%;   /* 占满父容器 */
+    display: flex;   /* 使用flex布局 */
+    flex-direction: column; /* 垂直排列 */
+}
+
+.visual_box-information .visual_title-information {
+    position: relative;
+    height: 35px;
+    margin: 5px 0;
+    display: flex;   /* 使用flex布局 */
+    align-items: center; /* 垂直居中 */
+    justify-content: space-between; /* 左右分布 */
+    padding: 0 10px; /* 添加内边距 */
+}
+
+.visual_box-information .visual_title-information span {
+    color: #fff;
+    font-size: 18px;
+    line-height: 35px;
+    z-index: 2;     /* 确保文字在图片上层 */
+}
+
+.visual_box-information .visual_title-information img {
+    width: 100%;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    opacity: 0.5;   /* 降低图片透明度 */
+    z-index: 1;     /* 确保图片在文字下层 */
+}
+
+.visual_box-information .visual_chart-information {
+    height: calc(100% - 45px); /* 减去标题高度 */
+    width: 100%;    /* 占满可用宽度 */
+}
+
+/* Swiper滑动容器样式 */
+.swiper-container {
+    height: 100% !important; /* 重要：确保高度正确 */
+}
+
+/* 清除浮动 - 由于改用固定定位，可能不再需要 */
+.clear {
+    display: none;
+}
+
+/*省份信息中的折线图*/
+.line_graph_title{
+    position: absolute;
+    top:12px;
+    left:10px;
+    font-size: 22px;
+    color:white;
+    text-shadow: 0 0 .3rem #00d8ff;
+}
+.line_graph_title img{
+    position: absolute;
+    top:23px;
+    left:10px;
+}
+
+.line_graph_information{
+    position: fixed;
+    width: 490px;
+    height: 320px;
+    left: 10px;
+    top: 60px;
+    background:transparent;
+    border: 2px solid rgba(0, 150, 255, 0.45);
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 216, 255, 0.5);
+    font-size: 22px;
+    color:white;
+}
+
+/*省份信息中的饼图*/
+.pie_title{
+    position: absolute;
+    top:400px;
+    left:10px;
+    font-size: 22px;
+    color:white;
+    text-shadow: 0 0 .3rem #00d8ff;
+}
+.pie_title img{
+    position: absolute;
+    bottom:-5px;
+    left:10px;
+}
+.pie_information{
+    position: fixed;
+    width: 490px;
+    height: 320px;
+    left: 10px;
+    bottom: 2px;
+    background:transparent;
+    /* 新增边框样式 */
+    border: 2px solid rgba(0, 150, 255, 0.45);
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 216, 255, 0.5);
+}
+
+
+
+
+

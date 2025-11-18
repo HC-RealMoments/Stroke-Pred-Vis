@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>在线预测</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- 引入CDN资源 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.2/dist/echarts.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts/map/js/china.js"></script>
+    <link rel="stylesheet" type="text/css" href="https://apps.bdimg.com/libs/bootstrap/3.3.4/css/bootstrap.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery.limarquee@1.2.1/jquery.liMarquee.min.js"></script>
+
+    <!-- 引入本地资源 -->
+   <!-- 修改后的路径 -->
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/swiper.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/visual.css') }}">
+    <script src="../static/js/swiper.min.js"></script>
+    <script src="../static/js/visual.js"></script>
+    <script src="../static/js/bootstrap.min.js"></script>
+</head>
+<body class="ksh">
+    <div id="load">
+        <div class="load_img">
+            <img class="jzxz1" src="../static/images/jzxz1.png">
+            <img class="jzxz2" src="../static/images/jzxz2.png">
+        </div>
+    </div>
+    <div class="head_top" style="cursor:pointer;" onclick="location.href='https://paycloud.vip'">
+        <div class="header-center header-title">脑卒中在线预测</div>
+    </div>
+    <div class="header-content">
+        <a href="prediction.html">在线预测</a>
+    </div>
+    <div class="predict">
+        <!-- 左侧输入区 -->
+        <div class="predict_left">
+            <h2 class="font_5">脑卒中风险预测</h2>
+            <!-- 预测表单 -->
+            <form id="riskForm">
+                <!-- 基础信息 -->
+                <!-- 年龄 -->
+                <div class="form special-input-group">
+                    <label class="front_2">年龄</label>
+                    <input type="number" class="special-input" name="age"
+                           min="18" max="100" required
+                           value="20">
+                </div>
+
+                <!-- BMI指数 -->
+                <div class="form special-input-group">
+                    <label class="front_2">BMI指数</label>
+                    <input type="number" class="special-input" name="bmi"
+                           step="0.1" min="10" max="50" required
+                           value="18">
+                    <span class="normal-range">(正常范围: 18.5-24)</span>
+                </div>
+
+                <!-- 平均血糖水平 -->
+                <div class="form special-input-group">
+                    <label class="front_2">平均血糖水平</label>
+                    <input type="number" class="special-input" name="avg_glucose_level"
+                           step="0.1" min="2.2" max="30" required
+                           value="23">
+                    <span class="normal-range">(正常范围: 3.9-6.1 mmol/L)</span>
+                </div>
+
+                <!-- 性别选择 -->
+                <div class="form">
+                    <label class="front_2">性别</label>
+                    <select class="table_1" name="gender" required>
+                        <option value="">请选择</option>
+                        <option value="Male">男性</option>
+                        <option value="Female">女性</option>
+                    </select>
+                </div>
+
+                <!-- 高血压病史 -->
+                <div class="form">
+                    <label class="front_2">高血压病史</label>
+                    <select class="table_1" name="hypertension" required>
+                        <option value="">请选择</option>
+                        <option value="0">否</option>
+                        <option value="1">是</option>
+                    </select>
+                </div>
+
+                <!-- 心脏病史 -->
+                <div class="form">
+                    <label class="front_2">心脏病史</label>
+                    <select class="table_1" name="heart_disease" required>
+                        <option value="">请选择</option>
+                        <option value="0">否</option>
+                        <option value="1">是</option>
+                    </select>
+                </div>
+
+
+                <!-- 吸烟状态 -->
+                <div class="form">
+                    <label class="front_2">吸烟状态</label>
+                    <select class="table_1" name="smoking_status" required>
+                        <option class="front_3" value="">请选择</option>
+                        <option value="never smoked">从未吸烟</option>
+                        <option value="formerly smoked">曾经吸烟</option>
+                        <option value="smokes">当前吸烟</option>
+                    </select>
+                </div>
+
+                <!-- 工作类型 -->
+                <div class="form">
+                    <label class="front_2">工作类型</label>
+                    <select class="table_1" name="work_type" required>
+                        <option class="front_3" value="">请选择</option>
+                        <option value="Private">私营企业</option>
+                        <option value="Self-employed">个体经营</option>
+                        <option value="Government">事业单位</option>
+                        <option value="Never worked">从未工作</option>
+                    </select>
+                </div>
+
+                <!-- 居住类型 -->
+                <div class="form">
+                    <label class="front_2">居住类型</label>
+                    <select class="table_1" name="Residence_type" required>
+                        <option class="front_3" value="">请选择</option>
+                        <option value="Urban">城市</option>
+                        <option value="Rural">农村</option>
+                    </select>
+                </div>
+
+                <!-- 婚姻状态 -->
+                <div class="form">
+                    <label class="front_2">婚姻状态</label>
+                    <select class="table_1" id="ever_married" name="ever_married" required>
+                        <option value="Yes">已婚</option>
+                        <option value="No">未婚</option>
+                    </select>
+                </div>
+
+                <!-- 预测按钮 -->
+                <button type="submit" class="table_2">
+                    <span class="spinner-border spinner-border-sm d-none" id="loading"></span>
+                    开始预测  <!-- 直接使用文本，移除嵌套的<a>标签 -->
+                </button>
+            </form>
+        </div>
+
+        <!-- 右侧结果区 -->
+        <div class="result-container">
+            <!-- 健康小贴士区域 -->
+            <div class="tip-section">
+                <h4 class="section-title"><i class="fas fa-heartbeat"></i> 脑卒中识别信号</h4>
+                <div class="tip-item high-risk">
+                    <strong>高危信号：</strong>
+                    <p>• 突发剧烈头痛伴呕吐</p>
+                    <p>• 突然出现意识障碍、嗜睡或昏迷</p>
+                    <p>• 双眼视力突然丧失或出现双重视觉</p>
+                    <p>• 平衡或协调能力突然丧失，无法正常站立或行走</p>
+                </div>
+            </div>
+            
+            <!-- 预测结果区域 -->
+            <div class="result-card">
+                <h4 class="section-title"><i class="fas fa-chart-pie"></i> 预测结果</h4>
+                <div id="resultDisplay">
+                    <!-- 动态结果展示 -->
+                </div>
+            </div>
+            
+            <!-- 专业建议区域 -->
+            <div class="tip-suggestion-box">
+                <h4 class="section-title"><i class="fas fa-comment-medical"></i> 专业建议</h4>
+                <div class="tip-suggestion-content" id="suggestionContent" style="display:none;">
+                    <p>• <strong>健康饮食</strong>：控制钠盐、脂肪及糖分摄入，多吃蔬菜水果。</p>
+                    <p>• <strong>规律运动</strong>：每周150分钟中等强度运动，搭配力量训练。</p>
+                    <p>• <strong>生活习惯</strong>：坚决戒烟限酒，保持规律作息。</p>
+                    <p>• <strong>定期监测</strong>：关注血压、血糖等指标，<strong>定期体检</strong>。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script type="text/javascript">
+        $(function(){
+            var a = $('.visualSssf_left a');
+            for(var i = 0; i < a.length; i++){
+                a[i].index = i;
+                a[i].onclick = function(){
+                    for(var i = 0; i < a.length; i++){
+                        a[i].className = '';
+                    }
+                    this.className = 'active';
+                };
+            }
+
+            var sfzcllH = $('.sfzcll_box').height();
+            var sfzcllHtwo = sfzcllH - 2;
+            $('.sfzcll_box').css('line-height', sfzcllH + 'px');
+            $('.sfzcll_smallBk>div').css('line-height', sfzcllHtwo + 'px');
+
+            // 删除加载动画
+            $('#load').fadeOut(1000);
+            setTimeout(function(){
+                $('#load').remove();
+            }, 1100);
+        });
+    </script>
+    <script>
+        $(document).ready(function() {
+            $('#riskForm').submit(function(e) {
+                e.preventDefault();
+                
+                // 显示加载状态
+                $('#loading').removeClass('d-none');
+                
+                $.ajax({
+                    url: '/predict',
+                    type: 'POST',
+                    data: $(this).serialize(),
+                    success: function(response) {
+                        // 隐藏加载状态
+                        $('#loading').addClass('d-none');
+                        
+                        // 显示预测结果
+                        let resultHtml = `
+                            <div class="risk-level ${response.risk_level === '高风险' ? 'text-danger' : 'text-success'}">
+                                <h2>风险等级: ${response.risk_level}</h2>
+                                <div class="progress">
+                                    <div class="progress-bar ${response.risk_level === '高风险' ? 'bg-danger' : 'bg-success'}" 
+                                         style="width: ${response.risk_score}%">
+                                        ${response.risk_score}%
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="feature-importance mt-3">
+                                <h5>主要影响因素:年龄、平均血糖水平、是否吸烟</h5>
+
+                                <ul>
+                                    ${Object.entries(response.feature_importance).map(([k,v]) => 
+                                      `<li>${k}: ${v}</li>`).join('')}
+                                </ul>
+                            </div>
+                        `;
+                        $('#resultDisplay').html(resultHtml);
+                        
+                        // 显示专业建议内容
+                        $('#suggestionContent').show();
+                    },
+                    error: function(xhr) {
+                        $('#loading').addClass('d-none');
+                        alert('预测失败: ' + (xhr.responseJSON?.error || '服务器错误'));
+                    }
+                });
+            });
+        });
+    </script>
+
+    <!-- 在表单后添加结果展示区域 -->
+    <div id="resultContainer" class="mt-4" style="display:none;">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title">预测结果</h4>
+                <div id="predictionResult"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    $(document).ready(function() {
+        $('#riskForm').submit(function(e) {
+            e.preventDefault();
+            
+            // 显示加载状态
+            $('#loading').removeClass('d-none');
+            
+            $.ajax({
+                url: '/predict',
+                type: 'POST',
+                data: $(this).serialize(),
+                success: function(response) {
+                    // 确保response是有效JSON对象
+                    if(typeof response === 'string') {
+                        try {
+                            response = JSON.parse(response);
+                        } catch(e) {
+                            console.error('解析响应失败:', e, response);
+                            $('#loading').addClass('d-none');
+                            $('#resultDisplay').html('<p style="color:red">预测结果解析错误</p>');
+                            return;
+                        }
+                    }
+                    
+                    // 统一使用一个结果展示区域
+                    let resultHtml = `
+                        <div class="risk-level">
+                            <h4 style="color: ${response.risk_level === '高风险' ? '#ff4757' : '#2ed573'}">
+                                风险等级: ${response.risk_level}
+                            </h4>
+                            <div class="progress">
+                                <div class="progress-bar" 
+                                     style="width: ${response.risk_score}%;
+                                            background: ${response.risk_level === '高风险' ? 
+                                            '#ff4757' : '#2ed573'}">
+                                    ${response.risk_score}%
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    $('#resultDisplay').html(resultHtml).show();
+                },
+                error: function(xhr, status, error) {
+                    console.error('请求失败:', status, error);
+                    $('#loading').addClass('d-none');
+                    $('#resultDisplay').html('<p style="color:red">预测请求失败: ' +
+                        (xhr.responseJSON?.error || error || '服务器错误') + '</p>');
+                }
+            });
+        });
+    });
+    </script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>医域云图</title>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.2/dist/echarts.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts/map/js/china.js"></script>
+    <style>
+        /*背景图的应用*/
+        body {
+            width: 100%;
+            overflow: hidden;
+            height: 100%;
+            background: url("../images/bg3.jpg");
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            margin: 0;
+            position: relative;
+            }
+        /* 标题栏*/
+        .header-center {
+            position: absolute; /* 绝对定位 */
+            top: 50px;           /* 轻微上移 */
+            left: 25%;          /* 水平居中算法 */
+            width: 50%;         /* 50%宽度实现居中 */
+        }
+
+        .header-title {
+            text-align: center;
+            color: white;
+            font-size: 2.5rem;
+            text-shadow: 0 0 .3rem #00d8ff; /* 蓝色发光效果 */
+            line-height: 1.05rem; /* 垂直居中 */
+        }
+        .header-img{
+            background: url("../images/sc1.gif") no-repeat center center;
+            background-size: 100%;
+            height: 100%;
+            width: 100%;
+            position: absolute;
+            top: 70px;
+            left: 0;
+        }
+        .header-content{
+            text-align: center;
+            color: white;
+            font-size: 1.2rem;
+            line-height: 2.5rem; /* 垂直居中 */
+            position: absolute; /* 绝对定位 */
+            top: 90px;           /* 轻微上移 */
+            left: 25.5%;          /* 水平居中算法 */
+            width: 50%;         /* 50%宽度实现居中 */
+        }
+        .header-content a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 1.2rem;
+            transition: all 0.3s; /* 添加平滑过渡效果 */
+        }
+        .header-content a:hover {
+            color: #00d8ff;
+            text-shadow: 0 0 3px #00d8ff;
+        }
+
+    </style>
+</head>
+
+<body class="body">
+    <div id="mapContainer" style="width:1500px ; height: 800px;"></div>
+    <div class="header-center header-title " >全国医疗资源分布</div>
+    <div class="header-img"></div>
+    <div class="header-content ">首页
+        <a href="analysis.html">指标分析</a>
+        <a href="information.html">省份信息</a>
+        <a href="prediction.html">在线预测</a>
+    </div>
+
+    <script>
+        const myChart = echarts.init(document.getElementById('mapContainer'));
+        const provinceData = [
+            { name: '北京', value: 120 },
+            { name: '天津', value: 110 },
+            { name: '河北', value: 130 },
+            { name: '山西', value: 105 },
+            { name: '内蒙古', value: 140 },
+            { name: '辽宁', value: 125 },
+            { name: '吉林', value: 115 },
+            { name: '黑龙江', value: 135 },
+            { name: '上海', value: 145 },
+            { name: '江苏', value: 150 },
+            { name: '浙江', value: 148 },
+            { name: '安徽', value: 132 },
+            { name: '福建', value: 138 },
+            { name: '江西', value: 128 },
+            { name: '山东', value: 155 },
+            { name: '河南', value: 142 },
+            { name: '湖北', value: 136 },
+            { name: '湖南', value: 134 },
+            { name: '广东', value: 160 },
+            { name: '海南', value: 108 },
+            { name: '重庆', value: 122 },
+            { name: '四川', value: 146 },
+            { name: '贵州', value: 118 },
+            { name: '云南', value: 126 },
+            { name: '西藏', value: 90 },
+            { name: '陕西', value: 124 },
+            { name: '甘肃', value: 102 },
+            { name: '青海', value: 95 },
+            { name: '宁夏', value: 100 },
+            { name: '新疆', value: 112 },
+            { name: '台湾', value: 133 },
+            { name: '香港', value: 152 },
+            { name: '澳门', value: 147 }
+        ];
+
+        const option = {
+            title: {
+                text: '中国地图 - 省份数据',
+                left: 'center'
+            },
+            tooltip: {
+                trigger: 'item',
+                formatter: function (params) {
+                    return params.name + ': ' + params.value;
+                }
+            },
+            visualMap: {
+                min: 80,
+                max: 160,
+                left: 'left',
+                top: 'bottom',
+                text: ['高', '低'],
+                calculable: true
+            }
+            geo: {
+                map: 'china',
+                roam: true, // 开启缩放和平移
+                scaleLimit: {
+                    min: 0.5, // 最小缩放比例为 0.5 ，可按需调整
+                    max: 2
+                },
+                itemStyle: {
+                    borderWidth: 2, // 边框宽度
+                    borderColor: '#000' // 边框颜色
+                }
+            },
+            series: [
+                {
+                    type:'map',
+                    map: 'china',
+                    label: {
+                        show: true
+                    },
+                    data: provinceData
+                }
+            ]
+        };
+
+        myChart.setOption(option);
+    </script>
+</body>
+</html>

@@ -1,0 +1,433 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>脑卒中现状分析及早期预警系统</title>
+	 <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.2/dist/echarts.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/echarts/map/js/china.js"></script>
+<!--设置是否为缩放模式 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!--	引入设置的css样式-->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- 新 Bootstrap 核心 CSS 文件 -->
+    <link rel="stylesheet" type="text/css" href="https://apps.bdimg.com/libs/bootstrap/3.3.4/css/bootstrap.css">
+    <!-- jQuery文件。务必在bootstrap.min.js 之前引入 -->
+    <script src="js/jquery.min.js"></script>
+    <!-- 最新的 Bootstrap 核心 JavaScript 文件 -->
+    <script src="js/bootstrap.min.js"></script>
+    <!--echarts JS-->
+    <script src="js/echarts.min.js"></script>
+    <!-- 轮播swiper文件 -->
+    <link rel="stylesheet" type="text/css" href="css/swiper.min.css">
+    <script src="js/swiper.min.js"></script>
+    <!--界面样式-->
+    <script src="js/visual.js"></script>
+    <script src="js/china.js"></script>
+    <script src="js/chartMap.js"></script>
+    <link rel="stylesheet" type="text/css" href="css/visual.css">
+
+
+
+<!--界面样式-->
+
+
+
+
+	<style>
+		/*中国地图*/
+        #mapContainer {
+           width: 600px;
+            height: 700px;
+            position: absolute;  /* 改为绝对定位 */
+            top: 370px;           /* 从顶部50%位置开始 */
+            left: 50%;          /* 从左侧50%位置开始 */
+            transform: translate(-50%, -50%); /* 通过变形实现精确居中 */
+            margin: 0;          /* 清除之前的margin */
+
+        }
+		/* 标题栏 */
+.header-center {
+    position: absolute; /* 绝对定位 */
+    top: 0;           /* 轻微上移 */
+    left: 25%;          /* 水平居中算法 */
+    width: 50%;         /* 50%宽度实现居中 */
+}
+
+.header-title {
+    text-align: center;
+    color: white;
+    font-size: 3rem;
+    text-shadow: 0 0 0.3rem #00d8ff; /* 蓝色发光效果 */
+    line-height: 1.2; /* 调整行高，避免文本显示异常 */
+}
+
+.header-content {
+    text-align: center;
+    color: white;
+    font-size: 1.8rem;
+    line-height: 2.5rem; /* 垂直居中 */
+    position: absolute; /* 绝对定位 */
+    top: 13px;           /* 轻微上移 */
+    left: 0;          /* 水平居中算法 */
+    width: 40%;         /* 100%宽度 */
+    margin: 0;
+    padding: 8px;
+}
+
+.header-content a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-size: 1.8rem;
+    transition: all 0.3s; /* 添加平滑过渡效果 */
+}
+
+.header-content a:hover {
+    color: #00d8ff;
+    text-shadow: 0 0 3px #00d8ff;
+}
+	</style>
+
+</head>
+<body class="ksh">
+	<div class="head_top" style="cursor:pointer;" onclick="location.href='https://paycloud.vip'">
+		<div class="header-center header-title">脑卒中现状分析及早期预警系统</div>
+	</div>
+	<div class="header-content">
+		<a href="index.html">首页</a>
+        <a href="analysis.html">指标分析</a>
+		<a href="information.html">省份信息</a>
+	</div>
+	<div class="visual">
+		<div class="visual_left">
+			<div class="visual_box">
+				<div class="visual_title">
+					<span>中风粗死亡率总览</span>
+					<img src="images/ksh33.png">
+				</div>
+				<div class="visual_chart" id="main1">
+					
+				</div>
+			</div>
+			<div class="visual_box">
+				<div class="visual_title">
+					<span>脑卒中的相关数据</span>
+					<img src="images/ksh33.png">
+				</div>
+				<div class="visual_chart" id="main2">
+					
+				</div>
+			</div>
+			<div class="visual_box">
+				<div class="visual_title">
+					<span>2015—2019年中国居民城乡人群死亡发病比</span>
+					<img src="images/ksh33.png">
+				</div>
+				<div class="visual_chart sfzcll">
+					<a> </a>
+					<a>城市</a>
+					<a>农村</a>
+					<div class="sfzcll_pos_box">
+						<div class="sfzcll_box">
+							<img class="sfzcll_bkJk" src="images/ksh34.png">
+							<img class="sfzcll_bkJk" src="images/ksh34.png">
+							<img class="sfzcll_bkJk" src="images/ksh34.png">
+							<img class="sfzcll_bkJk" src="images/ksh34.png">
+							<label><img src="images/ksh35.png">合计</label>
+							<div class="sfzcll_smallBk">
+								<div class="ygl">
+									<span>16%</span>
+								</div>
+							</div>
+							<div class="sfzcll_smallBk">
+								<div class="ygh">
+									<span>21%</span>
+								</div>
+							</div>
+							<div class="clear"></div>
+						</div>
+						<div class="sfzcll_box">
+							<img class="sfzcll_bkJk" src="images/ksh34.png">
+							<img class="sfzcll_bkJk" src="images/ksh34.png">
+							<img class="sfzcll_bkJk" src="images/ksh34.png">
+							<img class="sfzcll_bkJk" src="images/ksh34.png">
+							<label><img src="images/ksh35.png">男性</label>
+							<div class="sfzcll_smallBk">
+								<div class="ygl">
+									<span>16%</span>
+								</div>
+							</div>
+							<div class="sfzcll_smallBk">
+								<div class="ygh">
+									<span>22%</span>
+								</div>
+							</div>
+							<div class="clear"></div>
+						</div>
+						<div class="sfzcll_box">
+							<img class="sfzcll_bkJk" src="images/ksh34.png">
+							<img class="sfzcll_bkJk" src="images/ksh34.png">
+							<img class="sfzcll_bkJk" src="images/ksh34.png">
+							<img class="sfzcll_bkJk" src="images/ksh34.png">
+							<label><img src="images/ksh35.png">女性</label>
+							<div class="sfzcll_smallBk">
+								<div class="ygl">
+									<span>16%</span>
+								</div>
+							</div>
+							<div class="sfzcll_smallBk">
+								<div class="ygh">
+										<span>21%</span>
+								</div>
+							</div>
+							<div class="clear"></div>
+						</div>
+					</div>
+					
+				</div>
+			</div>
+		</div>
+		<div class="visual_con">
+			<div class="visual_conTop">
+				<div class="visual_conTop_box visual_conTop1">
+					<div>
+						<h3>平均住院日</h3>
+						<p>8.81</p>
+					</div>
+				</div>
+				<div class="visual_conTop_box visual_conTop2">
+					<div>
+						<h3>医院病床工作日</h3>
+						<p>8794.1</p>
+					</div>
+				</div>
+				<div class="visual_conTop_box visual_conTop1">
+					<div>
+						<h3>病床使用率</h3>
+						<p>77.72%</p>
+					</div>
+				</div>
+				<div class="visual_conTop_box visual_conTop2">
+					<div>
+						<h3>卫生机构床位数（万张）</h3>
+						<p>1017.36</p>
+					</div>
+				</div>
+				<div class="clear"></div>
+			</div>
+			<div class="visual_conBot">
+				<img class="visual_conBot_l" src="images/ksh42.png">
+				<img class="visual_conBot_2" src="images/ksh43.png">
+				<img class="visual_conBot_3" src="images/ksh44.png">
+				<img class="visual_conBot_4" src="images/ksh45.png">
+				<div class="visual_chart_text">
+					<h2>七大地区</h2>
+					<h2>患病率</h2>
+					<h5 style="position:fixed; top:480px;">中国地图【审图号：GS(2024)0650号】</h5>
+
+				</div>
+				<div class="visual_chart" id="main8"></div>
+				<div class="visual_conBot_bot">
+					<div class="visualSssf_left">
+						<h3>医疗资源对比</h3>
+						<a style="display:block">各地区数据</a>
+						<a>北京</a>
+						<a>天津</a>
+						<a>江苏</a>
+						<a>湖北</a>
+						<a class="active">江西</a>
+						<a>广东</a>
+						<a >河北</a>
+						<a>重庆</a>
+						<a>湖南</a>
+					</div>
+					<div class="visualSssf_right">
+						<div class="visualSssf_right_box" id="main5"></div>
+						<div class="visualSssf_right_box" id="main6"></div>
+						<div class="visualSssf_right_box" id="main7"></div>
+					</div>
+					<div class="clear"></div>
+				</div>
+			</div>
+		</div>
+		<div class="visual_right">
+			<div class="visual_box">
+				<div class="visual_title">
+					<span>医疗资源总量核心指标</span>
+					<img src="images/ksh33.png">
+				</div>
+				<div class="swiper-container visual_swiper1 visual_chart">
+					<div class="swiper-wrapper">
+						<div class="swiper-slide"  id="main3"></div>
+						<div class="swiper-slide"  id="main31"></div>
+					</div>
+				</div>
+			</div>
+			<div class="visual_box visualSfzsfl">
+				<div class="visual_title_1">
+					<span>关于脑卒中的相关政策</span>
+					<img src="images/ksh33.png">
+				</div>
+			</div>
+			<div class="policy-news-container">
+    			<div class="policy-news-title">医疗政策动态</div>
+    			<div class="policy-news-content" id="policyNewsContent">
+					<div class="policy-news-item"><a href="https://www.gov.cn/zhengce/zhengceku/202311/content_6915365.htm">《心脑血管疾病防治行动实施方案》（2023—2030年）</a>
+					</div>
+					<div class="policy-news-item"><a href="https://www.gov.cn/xinwen/2016-12/09/content_5145774.htm">《关于印发脑卒中综合防治工作方案的通知》</a>
+					</div>
+        			<div class="policy-news-item"><a href="https://www.chinastroke.net/a619.html?menu_id=152">《脑血管病防治指南（2024年版）》</a>
+        			</div>
+					<div class="policy-news-item">	<a href="http://www.nhc.gov.cn/yzygj/s3593/202108/50c4071a86df4bfd9666e9ac2aaac605.shtml">《关于印发中国脑卒中防治指导规范（2021年版）的通知》</a>
+        			</div>
+					<div class="policy-news-item">	<a href="https://www.gov.cn/xinwen/2016-12/09/content_5145776.htm">《《脑卒中综合防治工作方案》解读》</a>
+        			</div>
+					<div class="policy-news-item"><a href="http://www.nhc.gov.cn/yzygj/s7659/202106/57ccc3798e1d4a2087fb1a46acafd1e2.shtml">《加强脑卒中防治工作减少百万新发残疾工程综合方案》</a>
+        			</div>
+					<div class="policy-news-item"><a href="http://www.nhc.gov.cn/yzygj/s7659/201804/d79dfff31feb4ab7960f827a5ea27d26.shtml">《进一步加强脑卒中诊疗管理相关工作》</a>
+					</div>
+					<div class="policy-news-item"><a href="https://csp.ncmi.cn:8003/NewsInfo/News/NewsDetailWeb?Tid=3013&cCode=00300001">《脑卒中防治科技应对重点项目管理办法(试行)》</a>
+					</div>
+					<div class="policy-news-item"><a href="http://www.nhc.gov.cn/wjw/gfxwj/201304/3dca42b696ad411da36e8b5b9321d8e3.shtml">《脑卒中高危人群筛查和干预试点项目管理办法（试行）》</a>
+					</div>
+    			</div>
+			</div>
+		</div>
+		<div class="clear"></div>
+	</div>
+	<div id="mapContainer" ></div>
+
+
+	<script type="text/javascript">
+		$(function(){
+			var a=$('.visualSssf_left a')
+			for(var i=0;i<a.length;i++){
+				a[i].index=i;
+				a[i].onclick=function(){
+					for(var i=0;i<a.length;i++){
+						a[i].className=''
+						}
+					this.className='active'
+				}
+			}
+
+			var sfzcllH=$('.sfzcll_box').height()
+			var sfzcllHtwo=sfzcllH-2
+			$('.sfzcll_box').css('line-height',sfzcllH+'px')
+			$('.sfzcll_smallBk>div').css('line-height',sfzcllHtwo+'px')
+
+			//删除加载动画
+			$('#load').fadeOut(1000)
+    		setTimeout(function(){    
+    			$('#load').remove()
+    		}
+    		,1100);
+		})
+
+	//全国疾病总览
+	var myChart1 = echarts.init(document.getElementById('main1'));
+    myChart1.setOption(option1);
+	//近十年主要疾病死亡率
+	var myChart2 = echarts.init(document.getElementById('main2'));
+    myChart2.setOption(option2);
+    //医疗资源总量核心指标
+	var myChart3 = echarts.init(document.getElementById('main3'));
+    myChart3.setOption(option3);
+    var myChart31 = echarts.init(document.getElementById('main31'));
+    myChart31.setOption(option31);
+    var mySwiper1 = new Swiper('.visual_swiper1', {
+		autoplay: true,//可选选项，自动滑动
+		speed:800,//可选选项，滑动速度
+		autoplay: {
+		    delay: 5000,//1秒切换一次
+		  },
+	})
+
+    //医疗资源对比
+	var myChart5 = echarts.init(document.getElementById('main5'));
+    myChart5.setOption(option5);
+    var myChart6 = echarts.init(document.getElementById('main6'));
+    myChart6.setOption(option6);
+    var myChart7 = echarts.init(document.getElementById('main7'));
+    myChart7.setOption(option7);
+    //中间地图
+	 const myChart = echarts.init(document.getElementById('mapContainer'));
+        const provinceData = [
+            { name: '北京', value: 0.141 },
+            { name: '天津', value: 0.142 },
+            { name: '河北', value: 0.143 },
+            { name: '山西', value: 0.144 },
+            { name: '内蒙古', value: 0.145 },
+            { name: '辽宁', value: 0.153 },
+            { name: '吉林', value: 0.154 },
+            { name: '黑龙江', value: 0.155 },
+            { name: '上海', value: 0.161 },
+            { name: '江苏', value: 0.162 },
+            { name: '浙江', value: 0.163 },
+            { name: '安徽', value: 0.164 },
+            { name: '福建', value: 0.165 },
+            { name: '江西', value: 0.175 },
+            { name: '山东', value: 0.163 },
+            { name: '河南', value: 0.174 },
+            { name: '湖北', value: 0.173 },
+            { name: '湖南', value: 0.172 },
+            { name: '广东', value: 0.111 },
+            { name: '海南', value: 0.112 },
+            { name: '重庆', value: 0.122 },
+            { name: '四川', value: 0.123 },
+            { name: '贵州', value: 0.124 },
+            { name: '云南', value: 0.123 },
+            { name: '西藏', value: 0.125 },
+            { name: '陕西', value: 0.144 },
+            { name: '甘肃', value: 0.142 },
+            { name: '青海', value: 0.144 },
+            { name: '宁夏', value: 0.143 },
+            { name: '新疆', value: 0.142 },
+            { name: '台湾', value: 0.115 },
+            { name: '香港', value: 0.115 },
+            { name: '澳门', value: 0.115 },
+            { name: '广西', value: 0.114 },
+        ];
+
+        const option = {
+
+            tooltip: {
+                trigger: 'item',
+                formatter: function (params) {
+                    return params.name + ': ' + params.value;
+                }
+            },
+            visualMap: {
+                min: 0.1,
+                max: 0.18,
+                left: 'left',
+                top: 'bottom',
+                text: ['高', '低'],
+                calculable: true
+            },
+            series: [
+                {
+                    type:'map',
+                    map: 'china',
+                    label: {
+                        show: true
+                    },
+                    data: provinceData
+                }
+            ]
+        };
+
+        myChart.setOption(option);
+        myChart.on('click', function(params) {
+            const provinceName = params.name;
+            window.location.href = `information.html?province=${encodeURIComponent(provinceName)}`;
+});
+    //医疗资源区域对比
+	var myChart9 = echarts.init(document.getElementById('main9'));
+    myChart9.setOption(option9);
+
+	</script>
+
+
+</body>
+</html>

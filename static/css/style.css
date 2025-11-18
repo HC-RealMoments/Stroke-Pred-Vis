@@ -1,0 +1,546 @@
+.header-center {
+    position: absolute; /* 绝对定位 */
+    top: 8px;           /* 轻微上移 */
+    left: 25%;          /* 水平居中算法 */
+    width: 50%;         /* 50%宽度实现居中 */
+}
+
+.header-title {
+    text-align: center;
+    color: white;
+    font-size: 4.0rem;
+    text-shadow: 0 0 .3rem #00d8ff; /* 蓝色发光效果 */
+    line-height: 1.05rem; /* 垂直居中 */
+}
+
+.header-content{
+    text-align: center;
+    color: white;
+    font-size: 2.0rem;
+    line-height: 2.5rem; /* 垂直居中 */
+    position: absolute; /* 绝对定位 */
+    top: 10px;           /* 轻微上移 */
+    left: 0;          /* 水平居中算法 */
+    width: 40%;         /* 50%宽度实现居中 */
+    margin: 0;
+    padding : 8px;
+}
+
+.header-content a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-size: 2.0rem;
+    transition: all 0.3s; /* 添加平滑过渡效果 */
+}
+
+.header-content a:hover {
+    color: #00d8ff;
+    text-shadow: 0 0 3px #00d8ff;
+}
+
+/* 新闻政策滚动样式 */
+.policy-news-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 350px;
+    height: 430px;
+    overflow: hidden;
+    background: transparent;
+    border-radius: 5px;
+    z-index: 5;
+    color: white;
+    padding: 10px;
+    box-shadow: 0 0 10px rgba(0, 216, 255, 0.5);
+}
+
+.policy-news-title {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #00d8ff;
+    border-bottom: 1px solid #00d8ff;
+    padding-bottom: 5px;
+}
+
+.policy-news-content {
+    height: 430px;
+    overflow: hidden;
+    position: relative;
+}
+
+.policy-news-item {
+    padding: 8px 0;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.2);
+    line-height: 1.5;
+    font-size: 14px;
+}
+
+/* 医院列表 */
+.hospital-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 500px;
+    height: 480px;
+    overflow: hidden;
+    background: transparent;
+    border-radius: 5px;
+    z-index: 5;
+    color: white;
+    padding: 10px;
+    box-shadow: 0 0 10px rgba(0, 216, 255, 0.5);
+}
+
+.hospital-title {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #00d8ff;
+    border-bottom: 1px solid #00d8ff;
+    padding-bottom: 5px;
+}
+
+.hospital-table {
+    border: 1px solid #4da6ff;
+    border-collapse: collapse;
+    width: 100%;
+    box-shadow: 0 0 8px rgba(77, 166, 255, 0.4);
+}
+
+.hospital-table th,
+.hospital-table td {
+    padding: 12px;
+    border: 1px solid #4da6ff;
+    text-align: left;
+}
+
+.hospital-table th {
+    font-weight: normal;
+    border-bottom: 2px solid #4da6ff;
+}
+
+:root {
+    --primary: #0d6efd;       /* 主色调 */
+    --danger: #dc3545;       /* 危险提示色 */
+    --light: #f8f9fa;        /* 浅色背景 */
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0a192f, #16213e); /* 深蓝渐变背景 */
+    font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+/* 卡片样式 */
+.card {
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* 结果展示区 */
+#resultDisplay {
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: -1px;
+    transition: color 0.3s ease;
+}
+
+/* 状态图标 */
+.status-icon {
+    font-size: 1.2rem;
+    animation: pulse 1.5s infinite;
+}
+
+/* 高风险提示动画 */
+@keyframes pulse {
+    0% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.05); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+/* 在线预测界面样式 */
+.predict {
+    display: flex;
+    height: calc(100% - 33px);
+    padding-top: 80px;
+    justify-content: space-between;
+}
+
+/* 修改表单容器样式 */
+.predict_left {
+    width: 45%;
+    padding: 40px;
+    margin: 0 auto 0 8%;
+    background: #16213e; /* 改为深蓝色背景 */
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    border: 1px solid #00d8ff; /* 添加浅蓝色边框 */
+}
+
+.predict_left:focus-within {
+    border-color: #0099ff; /* 聚焦时边框颜色加深 */
+}
+
+/* 优化输入框样式 */
+.predict_left .table_1 {
+    flex: 1;
+    min-height: 25px;
+    padding: 10px 15px;
+    border: 1px solid #00d8ff; /* 浅蓝色边框 */
+    border-radius: 8px;
+    background: rgba(255,255,255,0.1);
+    font-size: 18px;
+    color: #cccccc; /* 浅灰色文字 */
+    transition: all 0.3s;
+}
+
+.predict_left .table_1:focus {
+    border-color: #0099ff; /* 聚焦时边框颜色加深 */
+    box-shadow: 0 0 5px rgba(0, 216, 255, 0.3);
+}
+
+/* 下拉菜单默认文字颜色 */
+.predict_left .table_1 option[value=""] {
+    color: #999999; /* 浅灰色提示文字 */
+}
+
+/* 优化按钮样式 */
+.predict_left .table_2 {
+    display: block;
+    width: 180px;
+    height: 50px;
+    margin: 20px auto 0;
+    background: #007bff; /* 亮蓝色背景 */
+    border: none;
+    border-radius: 5px;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 2px 5px #003366; /* 添加阴影 */
+}
+
+.predict_left .table_2:hover {
+    background: #0056b3; /* 悬停时背景色加深 */
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
+}
+
+/* 右侧结果区样式调整 */
+.result-container {
+    width: 45%;
+    padding: 40px;
+    margin: 0 5% 0 auto;
+    background: #2b3a55; /* 稍浅的深蓝色背景 */
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(0, 216, 255, 0.3);
+    color: #cccccc; /* 浅灰色文字 */
+    border: 1px solid #00d8ff; /* 浅蓝色边框 */
+}
+
+.section-title {
+    font-size: 25px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #00d8ff; /* 浅蓝色标题 */
+    border-bottom: 1px solid #00d8ff; /* 下划线 */
+    padding-bottom: 5px;
+}
+
+/* 高风险提示样式 */
+.tip-item.high-risk {
+    background-color: rgba(220, 53, 69, 0.3);
+    border-left: 4px solid #dc3545; /* 红色边框 */
+    color: #dc3545; /* 红色文字 */
+}
+
+/* 预测结果数字样式 */
+#resultDisplay {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #00d8ff; /* 浅蓝色突出显示 */
+}
+
+/* 增加表单元素间距 */
+.predict_left .form {
+    display: flex;
+    align-items: center;
+    margin: 8px 0;  /* 增加垂直间距 */
+    padding: 12px;
+}
+
+/* 调整标签样式 */
+.front_2 {
+    width: 170px;
+    text-align: right;
+    margin-right: 10px;
+    font-family: 'Roboto', sans-serif;
+    color: #333;
+    font-size: 27px;  /* 增大字号 */
+    font-weight: 500;
+}
+
+/* 优化输入框样式 */
+.predict_left .table_1 {
+    background: #2b3a55;
+    border: 1px solid #00d8ff;
+    color: white;
+}
+
+.predict_left .table_1:focus {
+    border-color: #0099ff;
+}
+
+.predict_left .table_1 option[value=""] {
+    color: #cccccc;
+}
+
+.front_2 {
+    color: #cccccc;
+}
+
+.table_2 {
+    background: #007bff;
+    box-shadow: 0 2px 5px #003366;
+}
+
+.table_2:hover {
+    background: #0056b3;
+}
+
+/* 优化按钮样式 */
+.predict_left .table_2 {
+    display: block;
+    width: 180px;
+    height: 50px;
+    margin: 30px auto 0;
+    background: #007bff;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.predict_left .table_2:hover {
+    background: #0056b3;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
+}
+
+/* 优化结果区域样式 */
+#resultDisplay {
+    min-height: 200px;
+    padding: 25px;
+    margin-top: 25px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* 健康小贴士样式调整 */
+.tip-section {
+    padding: 25px;
+    margin-bottom: 25px;
+    background: rgba(255,255,255,0.1); /* 改为半透明背景 */
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0, 216, 255, 0.3); /* 改为蓝色阴影 */
+    color: white;
+}
+
+.tip-suggestion-box {
+    min-height: 250px;
+    padding: 25px;
+    margin-top: 25px;
+    background: rgba(255,255,255,0.1); /* 改为半透明背景 */
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0, 216, 255, 0.3); /* 改为蓝色阴影 */
+    color: white;
+}
+
+.result-container {
+    width: 45%;
+    padding: 40px;  /* 增加内边距与左侧一致 */
+    margin: 0 8% 0 auto;  /* 增加右边距与左侧对称 */
+    background: rgba(255,255,255,0.1);
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(0, 216, 255, 0.3);
+    color: white;
+    border:1px solid #00d8ff;
+    font-size:1.8rem;
+}
+
+.section-title {
+    color: #00d8ff;
+    font-weight: bold;
+    border-bottom: 1px solid #00d8ff;
+}
+
+.tip-item.high-risk {
+    background: #dc3545;
+    color: white;
+    font-size:20px;
+}
+
+.result-card,
+.tip-section,
+.tip-suggestion-box {
+    border: 1px solid #00d8ff;
+    margin-bottom: 20px;
+}
+.tip-item {
+    padding: 15px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+}
+
+.tip-item.high-risk {
+    background-color: rgba(220, 53, 69, 0.3);
+    border-left: 4px solid #dc3545;
+}
+
+.result-card {
+    background: rgba(255,255,255,0.1);
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+#resultDisplay {
+    min-height: 200px;
+    padding: 20px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+/* 导航栏高度优化 */
+.header-content {
+    min-height: 100px;  /* 增加高度 */
+    padding: 25px 30px; /* 增加内边距 */
+}
+
+.header-content a {
+    font-size: 2.2rem;  /* 增大字体 */
+    padding: 12px 20px; /* 增加按钮内边距 */
+}
+
+/* 主标题优化 */
+.header-title {
+    font-size: 2.8rem;
+    text-shadow: 0 0 10px rgba(0, 216, 255, 0.7);
+    margin-bottom: 15px;
+}
+.font_5{
+    margin:10px;
+    font-size:3.2rem;
+    color:red;
+}
+
+/* 特殊输入框统一样式 */
+.special-input-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.special-input {
+    width: 350px;  /* 统一宽度 */
+    padding: 8px 12px;
+    border: 1px solid #00d8ff;
+    border-radius: 6px;
+    background: #2b3a55;
+    color: white;
+    font-size: 20px;
+    transition: all 0.3s;
+}
+
+.special-input:focus {
+    border-color: #0099ff;
+    box-shadow: 0 0 5px rgba(0, 216, 255, 0.3);
+}
+
+.normal-range {
+    color: #E0FFFF;
+    font-size: 22px;
+    margin-left: 10px;
+    font-style: italic;
+}
+.result_font_1{
+    font-size:27px;
+    color:#00FFFF;
+}
+.tip-suggestion-content{
+    font-size:23px;
+}
+.risk-level{
+    font-size:28px;
+    margin-bottom:10px;
+}
+
+/*省份信息中的折线图*/
+.line_graph_title{
+    position: absolute;
+    top:12px;
+    left:10px;
+    font-size: 22px;
+    color:white;
+    text-shadow: 0 0 .3rem #00d8ff;
+}
+.line_graph_title img{
+    position: absolute;
+    top:23px;
+    left:10px;
+}
+
+.line_graph_information{
+    position: fixed;
+    width: 490px;
+    height: 320px;
+    left: 10px;
+    top: 60px;
+    background:transparent;
+    border: 2px solid rgba(0, 150, 255, 0.45);
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 216, 255, 0.5);
+    font-size: 22px;
+    color:white;
+}
+
+/*省份信息中的饼图*/
+.pie_title{
+    position: absolute;
+    top:400px;
+    left:10px;
+    font-size: 22px;
+    color:white;
+    text-shadow: 0 0 .3rem #00d8ff;
+}
+.pie_title img{
+    position: absolute;
+    bottom:-5px;
+    left:10px;
+}
+.pie_information{
+    position: fixed;
+    width: 490px;
+    height: 320px;
+    left: 10px;
+    bottom: 2px;
+    background:transparent;
+    /* 新增边框样式 */
+    border: 2px solid rgba(0, 150, 255, 0.45);
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 216, 255, 0.5);
+}

@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8">
+    <title>省份信息</title>
+    <!--设置是否为缩放模式 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!--	引入设置的css样式-->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- 新 Bootstrap 核心 CSS 文件 -->
+    <link rel="stylesheet" type="text/css" href="https://apps.bdimg.com/libs/bootstrap/3.3.4/css/bootstrap.css">
+    <!-- jQuery文件。务必在bootstrap.min.js 之前引入 -->
+    <script src="js/jquery.min.js"></script>
+    <!-- 最新的 Bootstrap 核心 JavaScript 文件 -->
+    <script src="js/bootstrap.min.js"></script>
+    <!--echarts JS-->
+    <script src="js/echarts.min.js"></script>
+    <!-- 轮播swiper文件 -->
+    <link rel="stylesheet" type="text/css" href="css/swiper.min.css">
+    <script src="js/swiper.min.js"></script>
+    <!--界面样式-->
+    <script src="js/visual.js"></script>
+    <script src="js/china.js"></script>
+    <script src="js/chartMap.js"></script>
+    <link rel="stylesheet" type="text/css" href="css/visual.css">
+
+    <style>
+        /*背景图*/
+        body {
+            width: 100%;
+            overflow: hidden;
+            height: 100%;
+            background: url("../images/data08.png");
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            margin: 0;
+            position: relative;
+            }
+        /* 标题栏*/
+        .header-center {
+            position: absolute; /* 绝对定位 */
+            top: 50px;           /* 轻微上移 */
+            left: 25%;          /* 水平居中算法 */
+            width: 50%;         /* 50%宽度实现居中 */
+        }
+
+        .header-title {
+            text-align: center;
+            color: white;
+            font-size: 4rem;
+            text-shadow: 0 0 .3rem #00d8ff; /* 蓝色发光效果 */
+            line-height: 1.05rem; /* 垂直居中 */
+        }
+        .header-content{
+            text-align: center;
+            color: white;
+            font-size: 2rem;
+            line-height: 2.5rem; /* 垂直居中 */
+            position: absolute; /* 绝对定位 */
+            top: 90px;           /* 轻微上移 */
+            left: 25.5%;          /* 水平居中算法 */
+            width: 50%;         /* 50%宽度实现居中 */
+        }
+        .header-content a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 2rem;
+            transition: all 0.3s; /* 添加平滑过渡效果 */
+        }
+        .header-content a:hover {
+            color: #00d8ff;
+            text-shadow: 0 0 3px #00d8ff;
+        }
+        /*返回按钮*/
+        .back-btn {
+            bottom: 40px;
+            padding: 10px 20px;
+            left: 48%;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            position: absolute;  /* 改为绝对定位 */
+        }
+        /*江西省地图*/
+        .jiangxi-map-container {
+            width: 500px;
+            height: 690px;
+            position:fixed;
+            bottom:20px;
+            left:540px;
+            background-image: url("images/ksh41.png");
+            background-size: cover;     /* 保证图片覆盖整个圆形区域 */
+            background-position: center; /* 图片居中显示 */
+            background-repeat: no-repeat;
+            margin:  0 ;
+            border: none;
+        }
+        .jiangxi-map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none; /* 移除iframe边框 */
+            overflow: hidden; /* 隐藏iframe滚动条 */
+            display: block; /* 避免iframe默认的内联间距 */
+        }
+        .jiangxi-map-container span{
+            position:fixed;
+            top:160px;
+            left:550px;
+            color:white;
+            font-size:14px;
+        }
+         /* 医院列表 */
+   .hospital-container {
+        position: fixed;
+        top: 20px;
+        right: 10px;
+        width: 450px;
+        height: 470px;
+        overflow: hidden;
+        background: transparent;
+        border-radius: 5px;
+        z-index: 5;
+        color: white;
+        padding: 10px;
+        box-shadow: 0 0 10px rgba(0, 216, 255, 0.5);
+    }
+
+    .hospital-title {
+        font-size: 16px;
+        font-weight: bold;
+        margin-bottom: 10px;
+        color: #00d8ff;
+        border-bottom: 1px solid #00d8ff;
+        padding-bottom: 5px;
+    }
+    .hospital-table {
+        border: 1px solid #4da6ff;
+        border-collapse: collapse;
+        width: 100%;
+        box-shadow: 0 0 8px rgba(77, 166, 255, 0.4);
+    }
+    .hospital-table th,
+    .hospital-table td {
+        padding: 12px;
+        border: 1px solid #4da6ff;
+        text-align: left;
+     }
+    .hospital-table th {
+        font-weight: normal;
+        border-bottom: 2px solid #4da6ff;
+    }
+
+
+    /*省份信息中的折线图*/
+    .line_graph_title{
+        position: absolute;
+        top:12px;
+        left:10px;
+        font-size: 20px;
+        color:white;
+        text-shadow: 0 0 .3rem #00d8ff;
+    }
+    .line_graph_title img{
+        position: absolute;
+        top:23px;
+        left:10px;
+    }
+
+    .line_graph_information{
+        position: fixed;
+        width: 490px;
+        height: 320px;
+        left: 10px;
+        top: 60px;
+        background:transparent;
+        border: 2px solid rgba(0, 150, 255, 0.45);
+        border-radius: 5px;
+        box-shadow: 0 0 10px rgba(0, 216, 255, 0.5);
+        font-size: 22px;
+        color:white;
+    }
+
+    /*省份信息中的饼图*/
+    .pie_title{
+        position: absolute;
+        top:400px;
+        left:10px;
+        font-size: 20px;
+        color:white;
+        text-shadow: 0 0 .3rem #00d8ff;
+    }
+    .pie_title img{
+        position: absolute;
+        bottom:-5px;
+        left:10px;
+    }
+    .pie_information{
+        position: fixed;
+        width: 490px;
+        height: 320px;
+        left: 10px;
+        bottom: 2px;
+        background:transparent;
+        /* 新增边框样式 */
+        border: 2px solid rgba(0, 150, 255, 0.45);
+        border-radius: 5px;
+        box-shadow: 0 0 10px rgba(0, 216, 255, 0.5);
+    }
+
+        /*柱形图*/
+        .zhu{
+            position:fixed;
+            bottom:-58px;
+            right:-28px;
+            background:transparent;
+            width:480px;
+            height:320px;
+            z-index:6;
+        }
+        .zhu_frame{
+            position:fixed;
+            bottom:3px;
+            right:5px;
+            width:460px;
+            height:260px;
+            border: 2px solid rgba(0, 150, 255, 0.45);
+            border-radius: 5px;
+            box-shadow: 0 0 8px rgba(0, 216, 255, 0.5);
+        }
+
+    </style>
+</head>
+<body class="ksh">
+    <div class="jiangxi-map-container">
+        <h5 style="font-size:18px;color:white;position:fixed;bottom:45px;left:670px;">
+            【江西省审图号|赣S（2024）041号】</h5>
+        <iframe src="table/jiangxi_map.html" frameborder="0" width="100%" height="100% "></iframe>
+        <span>【三、二级卒中医院数】</span>
+    </div>
+
+
+    <div class="header-center header-title">省份信息</div>
+    <div class="header-content ">
+        <a href="index.html">首页</a>
+        <a href="analysis.html">指标分析</a>
+		<a href="information.html">省份信息</a>
+    </div>
+
+
+
+
+
+    <div class="hospital-container">
+        <div class="hospital-title">当地相关医院</div>
+        <table class="hospital-table">
+            <thead>
+            <tr>
+                <th>医院名称</th>
+                <th>详细地址</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>南昌大学第一附属医院</td>
+                <td>南昌市东湖区永外正街17号</td>
+            </tr>
+            <tr>
+                <td> 江西省人民医院</td>
+                <td>南昌市东湖区爱国路152号</td>
+            </tr>
+            <tr>
+                <td>南昌大学第二附属医院</td>
+                <td>南昌市东湖区民德路1号</td>
+            </tr>
+            <tr>
+                <td>赣州市人民医院</td>
+                <td>赣州市章贡区梅关大道16号</td>
+            </tr>
+            <tr>
+                <td>九江市第一人民医院</td>
+                <td>九江市浔阳区塔岭南路48号</td>
+            </tr>
+            <tr>
+                <td>宜春市人民医院</td>
+                <td>宜春市袁州区宜阳新区锦绣大道1061号</td>
+            </tr>
+            <tr>
+                <td>上饶市人民医院</td>
+                <td>上饶市信州区书院路86号</td>
+            </tr>
+            <tr>
+                <td>吉安市中心人民医院</td>
+                <td>吉安市吉州区井冈山大道106号</td>
+            </tr>
+            </tbody>
+            </table>
+
+    </div>
+    <div class="line_graph_title">
+        城乡粗死亡率对比
+        <img src="images/ksh33.png">
+    </div>
+    <div class="line_graph_information">
+        <iframe src="table/line_information.html" frameborder="0" width="100%" height="100% "></iframe>
+    </div>
+
+    <div class="pie_title">
+        各年龄阶段的患病率
+        <img src="images/ksh33.png">
+    </div>
+    <div class="pie_information">
+        <iframe src="table/pie_information.html" frameborder="0" width="100%" height="100% "></iframe>
+    </div>
+
+
+    <div class="zhu">
+        <iframe src="table/zhu_information.html" frameborder="0" width="100%" height="100% "></iframe>
+    </div>
+    <div class="zhu_frame"></div>
+
+
+
+        <script>
+            function goBack() {
+                // 如果历史记录中有上一页，则返回
+                if (window.history.length > 1) {
+                    window.history.back();
+                }
+                // 否则跳转到指定的首页
+                else {
+                    window.location.href = "index.html";
+                }
+            }
+        </script>
+    <script type="text/javascript">
+        //重点城市 ICU 床位缺口
+	    var myChart4 = echarts.init(document.getElementById('main4'));
+        myChart4.setOption(option4);
+        var myChart41 = echarts.init(document.getElementById('main41'));
+        myChart41.setOption(option41);
+        var mySwiper2 = new Swiper('.visual_swiper2', {
+		autoplay: true,//可选选项，自动滑动
+		direction : 'vertical',//可选选项，滑动方向
+		speed:2000,//可选选项，滑动速度
+	})
+    </script>
+</body>
+</html>

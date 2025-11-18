@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>指标分析</title>
+    <!--设置是否为缩放模式 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!--	引入设置的css样式-->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- 新 Bootstrap 核心 CSS 文件 -->
+    <link rel="stylesheet" type="text/css" href="https://apps.bdimg.com/libs/bootstrap/3.3.4/css/bootstrap.css">
+    <!-- jQuery文件。务必在bootstrap.min.js 之前引入 -->
+    <script src="js/jquery.min.js"></script>
+    <!-- 最新的 Bootstrap 核心 JavaScript 文件 -->
+    <script src="js/bootstrap.min.js"></script>
+    <!--echarts JS-->
+    <script src="js/echarts.min.js"></script>
+    <!-- 轮播swiper文件 -->
+    <link rel="stylesheet" type="text/css" href="css/swiper.min.css">
+    <script src="js/swiper.min.js"></script>
+    <!--界面样式-->
+    <script src="js/visual.js"></script>
+    <script src="js/china.js"></script>
+    <script src="js/chartMap.js"></script>
+    <link rel="stylesheet" type="text/css" href="css/visual.css">
+
+    <style>
+        /*背景图*/
+        body {
+            width: 100%;
+            overflow: hidden;
+            height: 100%;
+            background: url("images/data08.png");
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            margin: 0;
+            position: relative;
+            }
+        /* 标题栏*/
+        .header-center {
+            position: absolute; /* 绝对定位 */
+            top: 30px;           /* 轻微上移 */
+            left: 32%;          /* 水平居中算法 */
+            width: 50%;         /* 50%宽度实现居中 */
+        }
+
+        .header-title {
+            text-align: center;
+            color: white;
+            font-size: 3.8rem;
+            text-shadow: 0 0 .3rem #00d8ff; /* 蓝色发光效果 */
+            line-height: 1.05rem; /* 垂直居中 */
+        }
+        .header-title img{
+            position:fixed;
+            top:10px;
+            right:530px;
+        }
+        .header-content{
+            color: white;
+            font-size: 2rem;
+            line-height: 2.5rem; /* 垂直居中 */
+            position: absolute; /* 绝对定位 */
+            top: 20px;           /* 轻微上移 */
+            left: 95px;          /* 水平居中算法 */
+        }
+        .header-content img{
+            position:fixed;
+            top:20px;
+            left:260px;
+        }
+        .header-content a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 2rem;
+            transition: all 0.3s; /* 添加平滑过渡效果 */
+        }
+        .header-content a:hover {
+            color: #00d8ff;
+            text-shadow: 0 0 3px #00d8ff;
+        }
+        /*核密度*/
+        .nuclear_frame{
+            position: fixed;
+            width: 480px; /* 增加宽度 */
+            height: 610px; /* 增加高度 */
+            right:1px;
+            top: 250px;
+            background-color: transparent;
+            border: 0.5px solid rgba(0, 150, 255, 0.45);
+            border-radius: 10px; /* 增加边框圆角 */
+            box-shadow: 0 0 5px rgba(0, 216, 255, 0.5);
+            font-size: 22px;
+            color:white;
+        }
+        /*评估分数*/
+        .evaluate_frame{
+            position: fixed;
+            width: 420px;
+            height: 20px;
+            left: 10px;
+            bottom:10px;
+            background:green;
+            border: 2px solid rgba(0, 150, 255, 0.45);
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 216, 255, 0.5);
+            font-size: 22px;
+            color:white;
+        }
+        /*折线图*/
+        .line_frame{
+            position: fixed;
+            width: 460px;
+            height: 290px;
+            right: 1px;
+            top:1px;
+            background:transparent;
+
+            font-size: 22px;
+            color:white;
+        }
+         .one_frame img{
+            position:fixed;
+            right:436px;
+            top:30px;
+        }
+        .second_frame img{
+            position:fixed;
+            right:16px;
+            top:30px;
+        }
+        .third_frame img{
+            position:fixed;
+            right:436px;
+            top:195px;
+        }
+        .four_frame img{
+            position:fixed;
+            right:16px;
+            top:195px;
+        }
+
+        /*符号说明*/
+        .signal_frame{
+            position: fixed;
+            width: 900px;
+            height: 440px;
+            left: 30px;
+            bottom:-30px;
+            background:transparent;
+            font-size: 22px;
+            color:white;
+        }
+        .signal_title{
+            position:fixed;
+            left:370px;
+            bottom:370px;
+            color:white;
+            font-size:20px;
+        }
+        .signal_title img{
+            position:fixed;
+            left:380px;
+            bottom:360px;
+        }
+        .one img{
+            position:fixed;
+            left:20px;
+            bottom:370px;
+        }
+        .two img{
+            position:fixed;
+            left:860px;
+            bottom:365px;
+        }
+        .three img{
+            position:fixed;
+            left:20px;
+            bottom:20px;
+        }
+        .four img{
+            position:fixed;
+            left:865px;
+            bottom:20px;
+
+        /*线性回归图*/
+        .factor{
+            position: fixed;
+            width: 420px;
+            height: 320px;
+            left:480px;
+            top: 100px;
+            background:red;
+            border: 2px solid rgba(0, 150, 255, 0.45);
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 216, 255, 0.5);
+            font-size: 22px;
+            color:white;
+        }
+
+        /*柱形图*/
+        .fyy{
+            position: fixed;
+            width: 300px;
+            height: 320px;
+            left:20px;
+            top:280px;
+            background:black;
+            border: 1px solid rgba(0, 150, 255, 0.45);
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 216, 255, 0.5);
+            font-size: 22px;
+            color:white;
+        }
+    </style>
+</head>
+<body class="ksh">
+    <div class="header-center header-title">
+        指标分析
+        <img src="images/ksh43.png">
+    </div>
+    <div class="header-content ">
+        <a href="index.html">首页</a>
+        <a href="analysis.html">指标分析</a>
+		<a href="information.html">省份信息</a>
+        <img src="images/ksh45.png">
+    </div>
+
+    <div class="line_analysis"></div>
+
+    <div class="nuclear_frame">
+       <iframe src="table/nuclear.html" frameborder="0" width="100%" height="100% "></iframe>
+    </div>
+
+    <div class="one_frame">
+        <img src="images/ksh42.png">
+    </div>
+     <div class="second_frame">
+        <img src="images/ksh43.png">
+    </div>
+    <div class="third_frame">
+        <img src="images/ksh45.png">
+    </div>
+    <div class="four_frame">
+        <img src="images/ksh44.png">
+    </div>
+
+    <div class="line_frame">
+        <iframe src="table/stroke_age.html" frameborder="0" width="100%" height="100% "></iframe>
+    </div>
+
+    <div class="signal_frame">
+         <iframe src="table/no_stroke_age.html" frameborder="0" width="100%" height="100% "></iframe>
+    </div>
+    <div class="signal_title">
+        中风与年龄的线性回归图
+        <img src="images/ksh33.png">
+    </div>
+    <div class="one">
+        <img src="images/ksh42.png" >
+    </div>
+    <div class="two">
+        <img src="images/ksh43.png">
+    </div>
+    <div class="three">
+        <img src="images/ksh45.png">
+    </div>
+    <div class="four">
+        <img src="images/ksh44.png">
+    </div>
+
+    <div style="position: fixed;
+            width: 570px;
+            height: 320px;
+            left:350px;
+            top: 80px;
+            background:transparent;
+            font-size: 22px;
+            color:white;
+            z-index:6;">
+    <iframe src="table/factor.html" frameborder="0" width="100%" height="100% "></iframe>
+    </div>
+    <div style="position:fixed;
+            width: 550px;
+            height: 260px;
+            left:350px;
+            top:85px;
+            border: 1px solid rgba(0, 150, 255, 0.45);
+            border-radius: 5px;
+            box-shadow: 0 0 5px rgba(0, 216, 255, 0.5);
+            ">
+
+    </div>
+
+    <div style="
+            position:fixed;
+            left:30px;
+            top:90px;
+            background:transparent;
+            width:500px;
+            height:270px;
+            z-index:6;
+                ">
+        <iframe src="table/radar.html" frameborder="0" width="100%" height="100% "></iframe>
+    </div>
+    <div style="position:fixed;
+            width: 310px;
+            height: 260px;
+            left:15px;
+            top:85px;
+            z-index:3;
+            color:white;
+            font-size:18px;
+            ">
+            <b>脑卒中病例占比</b>
+    </div>
+    <div style="
+            position:fixed;
+            width: 320px;
+            height: 260px;
+            left:13px;
+            top:85px;
+            border: 1px solid rgba(0, 150, 255, 0.45);
+            border-radius: 5px;
+            box-shadow: 0 0 5px rgba(0, 216, 255, 0.5);
+
+    ">
+
+    </div>
+
+</body>
+</html>

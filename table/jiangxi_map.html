@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>江西省地图</title>
+                <script type="text/javascript" src="https://assets.pyecharts.org/assets/v5/echarts.min.js"></script>
+            <script type="text/javascript" src="https://assets.pyecharts.org/assets/v5/maps/jiangxi.js"></script>
+
+    
+</head>
+<body >
+    <div id="6a25c4a793a541e3bdd11f4fe390eb43" class="chart-container" style="width:460px; height:660px; "></div>
+    <script>
+        var chart_6a25c4a793a541e3bdd11f4fe390eb43 = echarts.init(
+            document.getElementById('6a25c4a793a541e3bdd11f4fe390eb43'), 'white', {renderer: 'canvas'});
+        var option_6a25c4a793a541e3bdd11f4fe390eb43 = {
+    "backgroundColor": "transparent",
+    "animation": true,
+    "animationThreshold": 2000,
+    "animationDuration": 1000,
+    "animationEasing": "cubicOut",
+    "animationDelay": 0,
+    "animationDurationUpdate": 300,
+    "animationEasingUpdate": "cubicOut",
+    "animationDelayUpdate": 0,
+    "aria": {
+        "enabled": false
+    },
+    "color": [
+        "#5470c6",
+        "#91cc75",
+        "#fac858",
+        "#ee6666",
+        "#73c0de",
+        "#3ba272",
+        "#fc8452",
+        "#9a60b4",
+        "#ea7ccc"
+    ],
+    "series": [
+        {
+            "type": "map",
+            "name": "\u6c5f\u897f\u7701\u5730\u56fe\u793a\u4f8b",
+            "label": {
+                "show": true,
+                "margin": 8,
+                "valueAnimation": false
+            },
+            "map": "\u6c5f\u897f",
+            "data": [
+                {
+                    "name": "\u5357\u660c\u5e02",
+                    "value": 3
+                },
+                {
+                    "name": "\u666f\u5fb7\u9547\u5e02",
+                    "value": 2
+                },
+                {
+                    "name": "\u840d\u4e61\u5e02",
+                    "value": 1
+                },
+                {
+                    "name": "\u4e5d\u6c5f\u5e02",
+                    "value": 4
+                },
+                {
+                    "name": "\u65b0\u4f59\u5e02",
+                    "value": 1
+                },
+                {
+                    "name": "\u9e70\u6f6d\u5e02",
+                    "value": 0
+                },
+                {
+                    "name": "\u8d63\u5dde\u5e02",
+                    "value": 5
+                },
+                {
+                    "name": "\u5409\u5b89\u5e02",
+                    "value": 1
+                },
+                {
+                    "name": "\u5b9c\u6625\u5e02",
+                    "value": 1
+                },
+                {
+                    "name": "\u629a\u5dde\u5e02",
+                    "value": 2
+                },
+                {
+                    "name": "\u4e0a\u9976\u5e02",
+                    "value": 0
+                }
+            ],
+            "roam": true,
+            "aspectScale": 0.75,
+            "nameProperty": "name",
+            "selectedMode": false,
+            "zoom": 1,
+            "zlevel": 0,
+            "z": 2,
+            "seriesLayoutBy": "column",
+            "datasetIndex": 0,
+            "mapValueCalculation": "sum",
+            "showLegendSymbol": false,
+            "itemStyle": {
+                "emphasis": {
+                    "areaColor": "#FF7F50",
+                    "borderColor": "transparent",
+                    "borderWidth": 0
+                }
+            },
+            "emphasis": {},
+            "rippleEffect": {
+                "show": true,
+                "brushType": "stroke",
+                "scale": 2.5,
+                "period": 4
+            }
+        }
+    ],
+    "legend": [
+        {
+            "data": [
+                "\u6c5f\u897f\u7701\u5730\u56fe\u793a\u4f8b"
+            ],
+            "selected": {},
+            "show": true,
+            "padding": 5,
+            "itemGap": 10,
+            "itemWidth": 25,
+            "itemHeight": 14,
+            "backgroundColor": "transparent",
+            "borderColor": "#ccc",
+            "borderRadius": 0,
+            "pageButtonItemGap": 5,
+            "pageButtonPosition": "end",
+            "pageFormatter": "{current}/{total}",
+            "pageIconColor": "#2f4554",
+            "pageIconInactiveColor": "#aaa",
+            "pageIconSize": 15,
+            "animationDurationUpdate": 800,
+            "selector": false,
+            "selectorPosition": "auto",
+            "selectorItemGap": 7,
+            "selectorButtonGap": 10
+        }
+    ],
+    "tooltip": {
+        "show": true,
+        "trigger": "item",
+        "triggerOn": "mousemove|click",
+        "axisPointer": {
+            "type": "line"
+        },
+        "showContent": true,
+        "alwaysShowContent": false,
+        "showDelay": 0,
+        "hideDelay": 100,
+        "enterable": false,
+        "confine": false,
+        "appendToBody": false,
+        "transitionDuration": 0.4,
+        "formatter": "{b}: {c}",
+        "textStyle": {
+            "fontSize": 14
+        },
+        "borderWidth": 0,
+        "padding": 5,
+        "order": "seriesAsc"
+    },
+    "title": [
+        {
+            "show": true,
+            "target": "blank",
+            "subtarget": "blank",
+            "left": "center",
+            "padding": 5,
+            "itemGap": 10,
+            "textAlign": "auto",
+            "textVerticalAlign": "auto",
+            "triggerEvent": false,
+            "textStyle": {
+                "color": "white"
+            }
+        }
+    ],
+    "visualMap": {
+        "show": true,
+        "type": "piecewise",
+        "min": 0,
+        "max": 5,
+        "textStyle": {
+            "color": "white"
+        },
+        "inRange": {
+            "color": [
+                "#50a3ba",
+                "#eac763",
+                "#d94e5d"
+            ]
+        },
+        "calculable": true,
+        "inverse": false,
+        "splitNumber": 5,
+        "hoverLink": true,
+        "orient": "vertical",
+        "left": "left",
+        "bottom": "bottom",
+        "padding": 5,
+        "showLabel": true,
+        "itemWidth": 20,
+        "itemHeight": 14,
+        "borderWidth": 0,
+        "pieces": [
+            {
+                "min": 0,
+                "max": 0,
+                "color": "#D4E6FF"
+            },
+            {
+                "min": 1,
+                "max": 1,
+                "color": "#99C2FF "
+            },
+            {
+                "min": 2,
+                "max": 2,
+                "color": "#5AA0FF  "
+            },
+            {
+                "min": 3,
+                "max": 3,
+                "color": "#2D7FF9 "
+            },
+            {
+                "min": 4,
+                "max": 4,
+                "color": "#0066CC "
+            },
+            {
+                "min": 5,
+                "max": 5,
+                "color": "#0052B4"
+            }
+        ]
+    }
+};
+        chart_6a25c4a793a541e3bdd11f4fe390eb43.setOption(option_6a25c4a793a541e3bdd11f4fe390eb43);
+    </script>
+</body>
+</html>
